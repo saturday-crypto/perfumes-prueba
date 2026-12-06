@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Panel del barbero · Random</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--display:'Anton','Impact',sans-serif;--body:'Archivo',Arial,sans-serif;--red:#ff3b30}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--body);background:#000;color:#fff;padding:20px;max-width:1000px;margin:0 auto}
+h1,h2,h3{font-family:var(--display);font-weight:400;text-transform:uppercase;letter-spacing:.03em}
+h1{font-size:38px;margin-bottom:4px}h2{font-size:26px;margin:22px 0 10px}
+a{color:#aaa}
+button{font:inherit;cursor:pointer}
+.btn{background:#fff;color:#000;border:2px solid #fff;padding:8px 16px;font-family:var(--display);letter-spacing:.06em;font-size:16px;text-transform:uppercase}
+.btn.ghost{background:transparent;color:#fff}.btn.red{background:var(--red);border-color:var(--red);color:#fff}
+.btn:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:2px}
+input,textarea,select{width:100%;background:#111;color:#fff;border:2px solid #fff;padding:10px;font:inherit}
+label{display:block;font-weight:700;font-size:13px;margin:10px 0 4px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+.tabs button{background:transparent;border:2px solid #fff;color:#fff;padding:8px 16px;font-family:var(--display);letter-spacing:.05em;text-transform:uppercase}
+.tabs button.on{background:#fff;color:#000}
+.panel{display:none}.panel.on{display:block}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{border-bottom:1px solid #333;padding:8px;text-align:left}
+th{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:14px;color:#aaa}
+.tag{display:inline-block;padding:2px 8px;font-size:12px;font-weight:700;border:1px solid #fff}
+.tag.paid{background:#fff;color:#000}
+.grid{overflow-x:auto}
+.grid table td,.grid table th{text-align:center;padding:4px}
+.cell{width:100%;min-width:46px;padding:6px 2px;border:2px solid #fff;background:#fff;color:#000;font-size:12px;font-weight:700}
+.cell.closed{background:transparent;color:#777;border-color:#444}
+.cell.booked{background:var(--red);border-color:var(--red);color:#fff;cursor:not-allowed}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:700px){.row{grid-template-columns:1fr}}
+.card{border:2px solid #fff;padding:16px;margin-bottom:14px}
+.muted{color:#999;font-size:13px}
+#login{max-width:340px;margin:20vh auto}
+</style>
+</head>
+<body>
+<div id="login">
+  <h1>Panel barbero</h1>
+  <p class="muted">Ingresá tu clave.</p>
+  <label for="pin">Clave</label><input type="password" id="pin">
+  <p id="lerr" class="muted" style="color:#ff6b61;min-height:18px"></p>
+  <button class="btn" id="enter">Entrar</button>
+  <p style="margin-top:18px"><a href="index.html">← Volver a la página</a></p>
+</div>
+
+<div id="app" hidden>
+  <h1>Panel del barbero</h1>
+  <p class="muted"><a href="index.html">← Ver la página</a> · <button class="btn ghost" id="logout" style="padding:3px 10px;font-size:13px">Salir</button></p>
+  <div class="tabs" role="tablist">
+    <button data-t="t1" class="on">Turnos</button>
+    <button data-t="t2">Disponibilidad</button>
+    <button data-t="t3">Barberos</button>
+    <button data-t="t4">Ajustes</button>
+  </div>
+
+  <div class="panel on" id="t1">
+    <h2>Personas que reservaron</h2>
+    <div class="grid"><table><thead><tr><th>Día</th><th>Hora</th><th>Barbero</th><th>Cliente</th><th>Pago</th><th>Código</th><th></th></tr></thead><tbody id="bk"></tbody></table></div>
+    <p class="muted" id="bkempty"></p>
+  </div>
+
+  <div class="panel" id="t2">
+    <h2>Días y horas disponibles</h2>
+    <label for="bsel">Barbero</label><select id="bsel"></select>
+    <p class="muted" style="margin-top:8px">Tocá una hora para cerrarla/abrirla. En rojo = ya reservada. Los domingos arrancan cerrados: tocá el día para abrirlo.</p>
+    <div class="grid" style="margin-top:12px"><table id="avail"></table></div>
+  </div>
+
+  <div class="panel" id="t3">
+    <h2>Barberos</h2><div id="blist"></div>
+    <button class="btn" id="addb">+ Agregar barbero</button>
+  </div>
+
+  <div class="panel" id="t4">
+    <h2>Ajustes</h2>
+    <div class="row">
+      <div><label>Alias para transferencias</label><input id="s_alias"></div>
+      <div><label>CBU / CVU</label><input id="s_cbu"></div>
+      <div><label>Titular de la cuenta</label><input id="s_tit"></div>
+      <div><label>Clave del panel</label><input id="s_pin"></div>
+    </div>
+    <p style="margin-top:14px"><button class="btn" id="s_save">Guardar ajustes</button> <span id="s_ok" class="muted"></span></p>
+    <h2>Zona de peligro</h2>
+    <button class="btn red" id="reset">Borrar TODAS las reservas</button>
+  </div>
+</div>
+<script src="js/data.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>

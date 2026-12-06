@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Random Barbería · Reservá tu turno</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;700&family=Permanent+Marker&display=swap" rel="stylesheet">
+<link rel="icon" href="assets/favicon.png">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<header class="top">
+  <a class="logo" href="#s1" aria-label="Random - inicio">
+    <!-- Poné tu logo en assets/logo.png -->
+    <img src="assets/logo.png" alt="Random" onerror="this.removeAttribute('src')">
+    <span class="fallback">RANDOM</span>
+  </a>
+</header>
+
+<nav class="dots" aria-label="Secciones">
+  <button data-go="s1" class="on" aria-label="Inicio"><span>Inicio</span></button>
+  <button data-go="s2" aria-label="Barberos"><span>Barberos</span></button>
+  <button data-go="s3" aria-label="Día y hora"><span>Día y hora</span></button>
+  <button data-go="s4" aria-label="Pago"><span>Pago</span></button>
+</nav>
+
+<!-- SECCIÓN 1 -->
+<section id="s1">
+  <div class="bgwrap">
+    <!-- Poné tu video en assets/video.mp4 -->
+    <video autoplay muted loop playsinline poster="assets/poster.jpg" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'vfall'}))">
+      <source src="assets/video.mp4" type="video/mp4">
+    </video>
+    <div class="shade"></div>
+  </div>
+  <div class="inner">
+    <h1 class="reveal">Random<br>Barbería</h1>
+    <p class="lead reveal d2">Cortes con actitud, barba al detalle y un lugar donde te sentís en casa. Sin vueltas: elegís barbero, elegís hora y listo.</p>
+    <div class="info">
+      <div class="card reveal d3">
+        <h3>Conocenos</h3>
+        <p>Somos un equipo de barberos que vive de esto. Cada corte se hace con paciencia, buena música y charla. Acá editás la historia real de tu barbería.</p>
+      </div>
+      <div class="card reveal d3">
+        <h3>Dónde queda</h3>
+        <ul>
+          <li>📍 Tu dirección, San Miguel de Tucumán</li>
+          <li>🕙 Lun a Sáb · 10:00 a 21:00</li>
+          <li>📞 Tu número / WhatsApp</li>
+        </ul>
+      </div>
+    </div>
+    <div class="cta reveal d3">
+      <a class="btn" href="#s2" data-go="s2">Reservar turno</a>
+    </div>
+  </div>
+</section>
+
+<!-- SECCIÓN 2 -->
+<section id="s2">
+  <div class="graf" aria-hidden="true">
+    <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <filter id="rough"><feTurbulence type="fractalNoise" baseFrequency=".04" numOctaves="2" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3"/></filter>
+      </defs>
+      <g filter="url(#rough)" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round">
+        <!-- REAL4LIFE a la izquierda -->
+        <text class="marker" x="-10" y="250" font-size="150" transform="rotate(-8 100 250)" stroke="none">REAL</text>
+        <text class="marker" x="20" y="400" font-size="190" transform="rotate(-8 100 400)" stroke="none">4</text>
+        <text class="marker" x="110" y="520" font-size="150" transform="rotate(-8 100 520)" stroke="none">LIFE</text>
+        <!-- chorreados -->
+        <path d="M60 262v60M120 258v90M205 248v45M300 232v70" stroke-width="7"/>
+        <path d="M150 530v70M250 520v110M330 505v50" stroke-width="7"/>
+        <!-- máquina de barbero a la derecha -->
+        <g transform="translate(1040 120) rotate(14)" stroke-width="7">
+          <rect x="0" y="0" width="150" height="360" rx="70"/>
+          <rect x="30" y="40" width="90" height="120" rx="40"/>
+          <circle cx="75" cy="230" r="22"/>
+          <path d="M20 360h110v50H20z"/>
+          <path d="M20 410l10 22 10-22 10 22 10-22 10 22 10-22 10 22 10-22" stroke-width="5"/>
+          <path d="M-50 100q-40 0-60 40M200 120q40 10 55 50" stroke-width="5"/>
+        </g>
+        <!-- tijeras -->
+        <g transform="translate(900 640) rotate(-20)" stroke-width="6">
+          <circle cx="0" cy="0" r="30"/><circle cx="70" cy="0" r="30"/>
+          <path d="M20 22L190 -120M50 22L190 -40"/>
+        </g>
+        <!-- corona, estrellas, flechas -->
+        <path d="M640 120l25 40 30-50 30 50 25-40-12 55h-86z" stroke-width="6"/>
+        <path d="M1320 700l12 30 32 2-25 20 9 31-28-18-28 18 9-31-25-20 32-2z" stroke-width="5"/>
+        <path d="M500 780q60-40 140-10m-30-30l32 30-40 14" stroke-width="6"/>
+        <path d="M1250 60q40 40 0 90" stroke-width="5"/>
+      </g>
+      <text class="marker" x="720" y="860" font-size="70" transform="rotate(-3 720 860)" opacity=".9">fresh cuts only</text>
+      <text class="marker" x="1010" y="80" font-size="60" transform="rotate(6 1010 80)">no cap</text>
+      <text class="marker" x="560" y="70" font-size="52" transform="rotate(-5 560 70)" opacity=".7">fade szn</text>
+    </svg>
+  </div>
+  <div class="inner">
+    <h2 class="reveal">Elegí a tu barbero</h2>
+    <div class="barbers reveal d2" id="barbers"></div>
+    <div class="cta reveal d3"><a class="btn" id="to3" href="#s3" data-go="s3" style="pointer-events:none;opacity:.35">Elegir día y hora</a></div>
+  </div>
+</section>
+
+<!-- SECCIÓN 3 -->
+<section id="s3">
+  <div class="bgwrap"></div>
+  <div class="inner">
+    <h2 class="reveal">Elegí tu día</h2>
+    <p class="lead reveal d2" id="s3who">Primero elegí un barbero.</p>
+    <div class="daysrow reveal d2" id="days" style="margin-top:20px"></div>
+    <div class="hours reveal d3" id="hours"></div>
+    <p class="hint" id="s3hint"></p>
+    <div class="chosen reveal d3"><a class="btn" id="to4" href="#s4" data-go="s4" style="pointer-events:none;opacity:.35">Ir a pagar</a></div>
+  </div>
+</section>
+
+<!-- SECCIÓN 4 -->
+<section id="s4">
+  <div class="bgwrap"></div>
+  <div class="inner">
+    <h2 class="reveal">Cómo querés pagar</h2>
+    <div class="pay reveal d2">
+      <div>
+        <div class="methods">
+          <button class="method" data-m="efectivo">Efectivo</button>
+          <button class="method" data-m="transferencia">Transferencia</button>
+        </div>
+        <label for="nm">Nombre</label><input type="text" id="nm" autocomplete="given-name">
+        <label for="ap">Apellido</label><input type="text" id="ap" autocomplete="family-name">
+        <p class="err" id="err"></p>
+        <button class="btn" id="confirm">Confirmar reserva</button>
+      </div>
+      <div class="box" id="side">
+        <h3>Tu turno</h3>
+        <p id="sum">Todavía no elegiste barbero, día y hora.</p>
+        <div id="paydata"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer><a href="admin.html">Acceso barbero</a></footer>
+
+<script src="js/data.js"></script>
+<script src="js/site.js"></script>
+</body>
+</html>
