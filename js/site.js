@@ -3,8 +3,25 @@ const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
 let DB = load();
 
-/* ---- Navegación / efecto de secciones ---- */
+/* ---- Navegación / efecto de secciones ----
+   No se puede pasar deslizando: solo con los botones. Cada botón desbloquea la sección siguiente. */
+const deck = $('#deck');
 const sections = $$('section');
+const ids = sections.map(s => s.id);
+let maxStep = 0;      // hasta qué sección ya se desbloqueó
+let current = 0;      // sección que se está viendo
+
+function setActive(i) {
+  current = i;
+  sections.forEach((s, k) => { k === i ? s.removeAttribute('inert') : s.setAttribute('inert', ''); });
+}
+function go(i) {
+  if (i < 0 || i > maxStep) return;
+  setActive(i);
+  deck.scrollTo({ top: sections[i].offsetTop, behavior: 'smooth' });
+}
+setActive(0);
+
 const io = new IntersectionObserver(es => {
   es.forEach(e => {
     if (e.isIntersecting && e.intersectionRatio > .55) {
@@ -14,12 +31,34 @@ const io = new IntersectionObserver(es => {
       e.target.classList.remove('in'); // se re-dispara el efecto al volver
     }
   });
-}, { threshold: [0, .55] });
+}, { root: deck, threshold: [0, .55] });
 sections.forEach(s => io.observe(s));
+
+/* Botones que avanzan (los únicos que desbloquean la siguiente sección) */
 $$('[data-go]').forEach(b => b.addEventListener('click', ev => {
   ev.preventDefault();
-  document.getElementById(b.dataset.go).scrollIntoView({ behavior: 'smooth' });
+  if (b.style.pointerEvents === 'none') return; // botón todavía deshabilitado
+  const target = ids.indexOf(b.dataset.go);
+  if (target > maxStep) {
+    // solo avanza si es un botón "siguiente" habilitado (el de reservar o los #to3 / #to4)
+    if (!b.classList.contains('btn')) return;
+    maxStep = target;
+  }
+  go(target);
 }));
+
+/* Por las dudas: si algo mueve el deck sin pasar por los botones, vuelve a la sección actual */
+deck.addEventListener('scroll', () => {
+  const want = sections[current].offsetTop;
+  if (Math.abs(deck.scrollTop - want) > 2) {
+    clearTimeout(deck._t);
+    deck._t = setTimeout(() => { if (Math.abs(deck.scrollTop - sections[current].offsetTop) > 2) deck.scrollTo({ top: sections[current].offsetTop }); }, 900);
+  }
+});
+['wheel', 'touchmove'].forEach(t => deck.addEventListener(t, e => {
+  if (e.target.closest('.daysrow')) return;          // la fila de días sí se desliza de costado
+  if (e.target.closest('section').scrollHeight <= e.target.closest('section').clientHeight) e.preventDefault();
+}, { passive: false }));
 
 /* ---- Sección 2: barberos ---- */
 function renderBarbers() {
