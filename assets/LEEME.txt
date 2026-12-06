@@ -1,0 +1,4 @@
+Poné acá tus archivos (el logo ya está puesto):
+  logo.png   -> el logo de Random (se muestra arriba a la izquierda)
+  video.mp4  -> el video de fondo de la sección 1 (ya está puesto)
+Si faltan, la página muestra "RANDOM" en texto y un fondo oscuro.
